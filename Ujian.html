@@ -1,0 +1,75 @@
+<html>
+<head>
+	<title>Penjualan Pakaian</title>
+</head>
+<body>
+<script>
+	let datatransaksi = [];
+	let total_transaksi = 0;
+	let total_diskon = 0;
+	let total_pembayaranterakhir = 0;
+
+	for (let i = 1; i <= 2; i++) {
+		console.log(`=== Transaksi ke-${i} ===`);
+
+		let jenisbaju = prompt("Jenis Baju:");
+		let hargasatuan = parseFloat(prompt("Harga Satuan:"));
+		let jumlahbaju = parseInt(prompt("Jumlah Baju:"));
+		let sesibeli = prompt("Sesi pembelian (pagi/malam):");
+
+		let total = hargasatuan * jumlahbaju;
+		let diskon = 0;
+
+		// DISKON PAGI
+		if (sesibeli === "pagi") {
+			if (jumlahbaju > 10 && jumlahbaju <= 20) {
+				diskon = (10 * hargasatuan * 0.05) +
+						 ((jumlahbaju - 10) * hargasatuan * 0.10);
+			} 
+			else if (jumlahbaju > 20) {
+				diskon = (10 * hargasatuan * 0.05) +
+						 (10 * hargasatuan * 0.12) +
+						 ((jumlahbaju - 20) * hargasatuan * 0.22);
+			}
+		}
+
+		// DISKON MALAM
+		else if (sesibeli === "malam") {
+			if (jumlahbaju <= 10) {
+				diskon = jumlahbaju * hargasatuan * 0.05;
+			} 
+			else if (jumlahbaju <= 20) {
+				diskon = (10 * hargasatuan * 0.10) +
+						 ((jumlahbaju - 10) * hargasatuan * 0.18);
+			} 
+			else {
+				diskon = (10 * hargasatuan * 0.20) +
+						 (10 * hargasatuan * 0.28) +
+						 ((jumlahbaju - 20) * hargasatuan * 0.27);
+			}
+		}
+
+		let totalbayar = total - diskon;
+
+		console.log(`Jenis baju: ${jenisbaju}`);
+		console.log(`Total harga: ${total}`);
+		console.log(`Diskon: ${diskon}`);
+		console.log(`Total bayar: ${totalbayar}`);
+
+		datatransaksi.push({ total, diskon, totalbayar });
+
+		total_transaksi += total;
+		total_diskon += diskon;
+		total_pembayaranterakhir += totalbayar;
+	}
+
+	let rataRata = total_pembayaranterakhir / datatransaksi.length;
+
+	console.log("=== Rekap Akhir ===");
+	console.log(`Total transaksi: ${datatransaksi.length}`);
+	console.log(`Total diskon: ${total_diskon}`);
+	console.log(`Total pendapatan: ${total_pembayaranterakhir}`);
+	console.log(`Rata-rata pembayaran: ${rataRata}`);
+</script>
+</body>
+</html>
